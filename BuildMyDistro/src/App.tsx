@@ -262,123 +262,122 @@ function App() {
 
   return (
     <>
-      <div className="main-container">
-        <GradientText
-          colors={['#40ffaa', '#4079ff', '#40ffaa', '#4079ff', '#40ffaa']}
-          animationSpeed={3}
-          showBorder={false}
-          className="custom-class"
-        >
-          BuildMyDistro
-        </GradientText>
 
-        <p className="title-description">A simple way to customize your own Distro!</p>
+      <GradientText
+        colors={['#40ffaa', '#4079ff', '#40ffaa', '#4079ff', '#40ffaa']}
+        animationSpeed={3}
+        showBorder={false}
+        className="custom-class"
+      >
+        BuildMyDistro
+      </GradientText>
 
-        <p className="os-description">Operating System</p>
-        <div className="os-selector d-flex justify-content-center gap-2">
-          {osOptions.map(os => (
-            <button
-              key={os}
-              type="button"
-              className={`btn btn-outline-primary ${selectedOS === os ? 'active' : ''}`}
-              data-bs-toggle="button"
-              onClick={() => setSelectedOS(os)}
-            >
-              {os}
-            </button>
-          ))}
-        </div>
+      <p className="title-description">A simple way to customize your own Distro!</p>
 
-        <p className="security-description">Security</p>
-        {createButtonGroup(
-          ['ufw', 'ClamAV', 'KeepassXC', 'Tor Browser', 'WireGuard'],
-          selectedSecurity,
-          setSelectedSecurity,
-          'security-selector'
-        )}
+      <p className="os-description">Operating System</p>
+      <div className="os-selector d-flex justify-content-center gap-2">
+        {osOptions.map(os => (
+          <button
+            key={os}
+            type="button"
+            className={`btn btn-outline-primary ${selectedOS === os ? 'active' : ''}`}
+            data-bs-toggle="button"
+            onClick={() => setSelectedOS(os)}
+          >
+            {os}
+          </button>
+        ))}
+      </div>
 
-        <p className="browser-description">Browser</p>
-        {createButtonGroup(
-          ['Firefox', 'Brave', 'Chromium'],
-          selectedBrowsers,
-          setSelectedBrowsers,
-          'browsers-selector'
-        )}
+      <p className="security-description">Security</p>
+      {createButtonGroup(
+        ['ufw', 'ClamAV', 'KeepassXC', 'Tor Browser', 'WireGuard'],
+        selectedSecurity,
+        setSelectedSecurity,
+        'security-selector'
+      )}
 
-        <p className="social-description">Social</p>
-        {createButtonGroup(
-          ['Discord', 'Telegram', 'Element'],
-          selectedSocial,
-          setSelectedSocial,
-          'social-selector'
-        )}
+      <p className="browser-description">Browser</p>
+      {createButtonGroup(
+        ['Firefox', 'Brave', 'Chromium'],
+        selectedBrowsers,
+        setSelectedBrowsers,
+        'browsers-selector'
+      )}
 
-        {selectedOS === 'Arch' && (
-          <>
-            <p className="hyprland-description">Hyprland Customization</p>
-            {createButtonGroup(
-              ['Hyprland', 'Waybar, Wofi, Rofi', 'Pywal', 'Kitty', 'LXAppearance'],
-              selectedHyprland,
-              setSelectedHyprland,
-              'hyprland-customization-selector'
-            )}
-          </>
-        )}
+      <p className="social-description">Social</p>
+      {createButtonGroup(
+        ['Discord', 'Telegram', 'Element'],
+        selectedSocial,
+        setSelectedSocial,
+        'social-selector'
+      )}
 
-        <p className="multimedia-description">Multimedia</p>
-        {createButtonGroup(
-          ['VLC', 'MPV', 'Pavucontrol', 'Spotify'],
-          selectedMultimedia,
-          setSelectedMultimedia,
-          'multimedia-selector'
-        )}
-
-        <p className="productivity-description">Productivity</p>
-        {createButtonGroup(
-          ['LibreOffice', 'Evince', 'OnlyOffice', 'Zettlr'],
-          selectedProductivity,
-          setSelectedProductivity,
-          'productivity-selector'
-        )}
-
-        <p className="devtools-description">Devtools</p>
-        {createButtonGroup(
-          ['VS Code', 'Neovim', 'Git', 'Kitty', 'Flatpak'],
-          selectedDevtools,
-          setSelectedDevtools,
-          'devtools-selector'
-        )}
-
-        <p className="gaming-description">Gaming</p>
-        {createButtonGroup(
-          ['Steam', 'Lutris', 'MangoHUD', 'GameMode'],
-          selectedGaming,
-          setSelectedGaming,
-          'gaming-selector'
-        )}
-
-        <p className="disclaimer">
-          How this works: This will generate a .sh file for you to execute to install the above.
-          ISO file generation coming in future iteration!
-        </p>
-
-        <div className="submit-button">
-          {isDone ? (
-            <div>
-              <CodeBlockDemo code={aiResponse || ''} language="bash" />
-              <button className='download-button' onClick={handleDownload}>Download my distro!</button>
-              <p className='instructions'>Run this .sh file in your selected distro to add these tools!</p>
-            </div>
-          ) : isClicked ? (
-            <div className="spinner-border" role="status">
-              <span className="sr-only"></span>
-            </div>
-          ) : (
-            <button className="btn btn-success mt-4" onClick={handleSubmit}>
-              Generate Build
-            </button>
+      {selectedOS === 'Arch' && (
+        <>
+          <p className="hyprland-description">Hyprland Customization</p>
+          {createButtonGroup(
+            ['Hyprland', 'Waybar, Wofi, Rofi', 'Pywal', 'Kitty', 'LXAppearance'],
+            selectedHyprland,
+            setSelectedHyprland,
+            'hyprland-customization-selector'
           )}
-        </div>
+        </>
+      )}
+
+      <p className="multimedia-description">Multimedia</p>
+      {createButtonGroup(
+        ['VLC', 'MPV', 'Pavucontrol', 'Spotify'],
+        selectedMultimedia,
+        setSelectedMultimedia,
+        'multimedia-selector'
+      )}
+
+      <p className="productivity-description">Productivity</p>
+      {createButtonGroup(
+        ['LibreOffice', 'Evince', 'OnlyOffice', 'Zettlr'],
+        selectedProductivity,
+        setSelectedProductivity,
+        'productivity-selector'
+      )}
+
+      <p className="devtools-description">Devtools</p>
+      {createButtonGroup(
+        ['VS Code', 'Neovim', 'Git', 'Kitty', 'Flatpak'],
+        selectedDevtools,
+        setSelectedDevtools,
+        'devtools-selector'
+      )}
+
+      <p className="gaming-description">Gaming</p>
+      {createButtonGroup(
+        ['Steam', 'Lutris', 'MangoHUD', 'GameMode'],
+        selectedGaming,
+        setSelectedGaming,
+        'gaming-selector'
+      )}
+
+      <p className="disclaimer">
+        How this works: This will generate a .sh file for you to execute to install the above.
+        ISO file generation coming in future iteration!
+      </p>
+
+      <div className="submit-button">
+        {isDone ? (
+          <div>
+            <CodeBlockDemo code={aiResponse || ''} language="bash" />
+            <button className='download-button' onClick={handleDownload}>Download my distro!</button>
+            <p className='instructions'>Run this .sh file in your selected distro to add these tools!</p>
+          </div>
+        ) : isClicked ? (
+          <div className="spinner-border" role="status">
+            <span className="sr-only"></span>
+          </div>
+        ) : (
+          <button className="btn btn-success mt-4" onClick={handleSubmit}>
+            Generate Build
+          </button>
+        )}
       </div>
     </>
   );
